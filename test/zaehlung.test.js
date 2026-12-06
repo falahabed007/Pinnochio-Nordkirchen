@@ -183,3 +183,36 @@ test('Anschlussstellen: Seite meldet drei Ereignisse, liest nichts über das Ger
   const srv = fs.readFileSync(path.join(wurzel, 'zaehlung-server.js'), 'utf8');
   assert.doesNotMatch(srv, /req\.ip|x-forwarded-for|console\.log/i);
 });
+
+test('Knopf „Besuche von diesem Gerät nicht zählen“ an allen drei Stellen des Datenschutztexts', () => {
+  const lies = f => fs.readFileSync(path.join(wurzel, f), 'utf8');
+  for (const [datei, html] of [['index.html', index], ['datenschutz.html', lies('datenschutz.html')], ['account.html', lies('account.html')]]) {
+    assert.match(html, /<button type=["']button["'] data-zaehlung-schalter=["']{2}[^>]*>Besuche von diesem Gerät nicht zählen<\\?\/button>/, datei);   // im Fenster als JS-Text: <\/
+    assert.match(html, /<script src="zaehlung\.js"><\/script>/, datei);
+    if (datei !== 'index.html') assert.match(html, /Zaehlung\.schalterStarten\(\{ schluessel: 'pinocchioNichtZaehlen' \}\)/, datei);
+    assert.match(html, /„Global Privacy Control“ oder „Do Not Track“/, datei);
+    assert.match(html, /pinocchioNichtZaehlen/, datei);   // im Abschnitt „Speicherung im Browser“
+  }
+  assert.deepEqual(Z.TEXT_SCHALTER, { aus: 'Besuche von diesem Gerät nicht zählen', an: 'Besuche von diesem Gerät wieder zählen' });
+});
+
+test('Eigene Ergänzung im Datenschutztext: an allen drei Stellen gleich, vor „5. eCommerce“, mit allen Speicherschlüsseln', () => {
+  const lies = f => fs.readFileSync(path.join(wurzel, f), 'utf8');
+  const W = require('../werbung');
+  const texte = {};
+  for (const datei of ['index.html', 'datenschutz.html', 'account.html']) {
+    const html = lies(datei);
+    const a = html.indexOf('eigene Ergänzung, nicht eRecht24'), e = html.indexOf('Ende eigene Ergänzung');
+    assert.ok(a > 0 && e > a && e < html.indexOf('5. eCommerce und Zahlungsanbieter'), datei);
+    const block = html.slice(a, e);
+    for (const k of ['pinocchioWartendeBestellung', 'customerToken', 'reorderItems', 'pinocchioGemerkt', 'pinocchioGemerktOffen', 'pinocchioNichtZaehlen',
+                     'Besucherzählung ohne Cookies', 'mailto:Raidammorah@yahoo.com', 'Angebote und Aktionen von Pizzeria Pinocchio per E-Mail erhalten']) {
+      assert.ok(block.includes(k), `${datei}: ${k}`);
+    }
+    // „Mehr in der Datenschutzerklärung“ (werbung.js) springt zu dieser Überschrift
+    assert.match(block, new RegExp('<h[34][^>]*>' + W.TEXTE.datenschutzAbschnitt + '<\\\\?/h[34]>'), datei);
+    texte[datei] = block.replace(/\\u003C!--|<!--|-->/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  assert.equal(texte['index.html'], texte['datenschutz.html']);
+  assert.equal(texte['account.html'], texte['datenschutz.html']);
+});
