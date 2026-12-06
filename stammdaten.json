@@ -1,0 +1,53 @@
+{
+  "_quelle": "Schlanke Stammdaten für seo-einsetzen.js, app-symbole.py und werbung-server.js (Zweig optimierung, 06.12.2026). Nur Werte, die schon im Repo stehen: Impressum (impressum.html, LEGAL.impressum), Bestellmails (server.js), CNAME, Liefergebiete (AREA_CONFIG in index.html), Öffnungszeiten (calcAutoMode in server.js), Farben (CSS in index.html).",
+  "_hinweis": "Diese Datei liefert GitHub Pages mit aus (die Aktion lädt das ganze Repo hoch): nur öffentliche Angaben eintragen. ustid bewusst FEHLT_: Im Impressum steht als USt-IdNr. '83172435904' – das hat nicht die Form einer deutschen USt-IdNr. (DE + 9 Ziffern), sondern eher die einer Steuernummer. Erst nach Klärung eintragen.",
+  "name_lang": "Pizzeria Pinocchio",
+  "name_kurz": "Pinocchio",
+  "name_slug": "pinocchio-nordkirchen",
+  "inhaber": "Raid Ammorah",
+  "strasse": "Bergstraße 19",
+  "plz": "59394",
+  "ort": "Nordkirchen",
+  "telefon_anzeige": "0 25 96 / 93 91 91",
+  "telefon_href": "+492596939191",
+  "domain": "pinnochionordkirchen.de",
+  "email": "Raidammorah@yahoo.com",
+  "ustid": "FEHLT_USTID_PRUEFEN",
+  "farbe": "#1d5a9e",
+  "oeffnungszeiten_tage": {
+    "mo": [["16:30", "21:00"]],
+    "di": [["11:30", "14:00"], ["16:30", "21:30"]],
+    "mi": [["11:30", "14:00"], ["16:30", "21:30"]],
+    "do": [["11:30", "14:00"], ["16:30", "21:30"]],
+    "fr": [["15:30", "21:30"]],
+    "sa": [["15:30", "21:30"]],
+    "so": [["13:00", "21:30"]]
+  },
+  "lieferorte": [
+    { "ort": "Nordkirchen", "mbw": 10, "gebuehr": 2 },
+    { "ort": "Südkirchen / Capelle", "mbw": 15, "gebuehr": 2.5 },
+    { "ort": "Andere Orte", "mbw": 20, "gebuehr": 4 }
+  ],
+  "abholung": true,
+  "_seo": "Für seo-einsetzen.js (Titel, Beschreibung, Restaurant-Angaben für Google). kueche: Hauptgruppen der Karte (Menue/menu.json), die erste steht im Titel. bild: vorhandenes Foto der Seite für Vorschaubilder (og:image). logo und symbol_grund: für app-symbole.py (App-Symbole in img/app/); das Logo (bunte Figur, durchsichtiger Grund) steht auf palette.flaeche (weiß). Fehlt ein Wert oder beginnt er mit FEHLT_, lässt der Generator die Angabe weg und meldet es.",
+  "seo": {
+    "kueche": ["Pizza", "Pasta", "Aufläufe", "Schnitzel", "Salate"],
+    "bild": "img/hero.jpg",
+    "logo": "img/logo.png",
+    "symbol_grund": "flaeche"
+  },
+  "palette": {
+    "grund": "#eef4f9",
+    "flaeche": "#ffffff",
+    "flaeche_2": "#f4f8fc",
+    "rahmen": "#d6e2ee",
+    "schrift": "#333333",
+    "schrift_leise": "#666666",
+    "dunkel": "#12314f",
+    "akzent": "#1d5a9e",
+    "akzent_2": "#17497f",
+    "auf_akzent": "#ffffff",
+    "rot": "#c62828",
+    "gruen": "#2e7d32"
+  }
+}

@@ -8,7 +8,110 @@
     <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>Pizzeria Pinocchio Nordkirchen – Bestellen</title>
+    <!-- SEO:START – erzeugt aus stammdaten.json von seo-einsetzen.js, nicht von Hand aendern -->
+    <title>Pizzeria Pinocchio Nordkirchen – Pizza online bestellen | Lieferung &amp; Abholung</title>
+    <meta name="description" content="Pizzeria Pinocchio in Nordkirchen: Pizza, Pasta, Aufläufe und Schnitzel online bestellen. Lieferung nach Nordkirchen oder Abholung.">
+    <link rel="canonical" href="https://pinnochionordkirchen.de/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:site_name" content="Pizzeria Pinocchio">
+    <meta property="og:title" content="Pizzeria Pinocchio Nordkirchen – Pizza online bestellen | Lieferung &amp; Abholung">
+    <meta property="og:description" content="Pizzeria Pinocchio in Nordkirchen: Pizza, Pasta, Aufläufe und Schnitzel online bestellen. Lieferung nach Nordkirchen oder Abholung.">
+    <meta property="og:url" content="https://pinnochionordkirchen.de/">
+    <meta property="og:image" content="https://pinnochionordkirchen.de/img/hero.jpg">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#1d5a9e">
+    <meta name="apple-mobile-web-app-title" content="Pinocchio">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Pizzeria Pinocchio",
+      "@id": "https://pinnochionordkirchen.de/#restaurant",
+      "url": "https://pinnochionordkirchen.de/",
+      "image": "https://pinnochionordkirchen.de/img/hero.jpg",
+      "telephone": "+492596939191",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Bergstraße 19",
+        "postalCode": "59394",
+        "addressLocality": "Nordkirchen",
+        "addressCountry": "DE"
+      },
+      "servesCuisine": [
+        "Pizza",
+        "Pasta",
+        "Aufläufe",
+        "Schnitzel",
+        "Salate"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday"
+          ],
+          "opens": "16:30",
+          "closes": "21:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "opens": "11:30",
+          "closes": "14:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "opens": "16:30",
+          "closes": "21:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "15:30",
+          "closes": "21:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Sunday"
+          ],
+          "opens": "13:00",
+          "closes": "21:30"
+        }
+      ],
+      "menu": "https://pinnochionordkirchen.de/#speisekarte",
+      "potentialAction": {
+        "@type": "OrderAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://pinnochionordkirchen.de/",
+          "inLanguage": "de-DE",
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform"
+          ]
+        },
+        "deliveryMethod": [
+          "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet",
+          "http://purl.org/goodrelations/v1#DeliveryModePickUp"
+        ]
+      }
+    }
+    </script>
+    <!-- SEO:ENDE -->
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
     <script src="https://js.stripe.com/v3/"></script>
 
@@ -920,7 +1023,7 @@
       Kein Gericht gefunden. Versuche eine andere Suche.
     </div>
 
-    <div class="menu-section" style="width: 100%;">
+    <div class="menu-section" id="speisekarte" style="width: 100%;"><!-- id: Ziel von "menu" in den Angaben für Google (SEO-Block) -->
 
         <div class="menu-section">
           
