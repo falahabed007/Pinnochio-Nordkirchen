@@ -719,7 +719,7 @@ app.post('/api/create-stripe-checkout', async (req, res) => {
       statusToken
     });
     await order.save();
-    res.json({ url: session.url, orderNum });
+    res.json({ url: session.url, orderNum, statusToken });   // statusToken: merken.js wartet damit auf die bestätigte Zahlung (OPT:MERKEN)
   } catch(e) { console.error(e); res.status(500).json({ message: 'Stripe Fehler: '+e.message }); }
 });
 
@@ -824,7 +824,7 @@ app.post('/api/create-paypal-order', async (req, res) => {
       statusToken
     });
     await order.save();
-    res.json({ url: approve?.href, orderNum });
+    res.json({ url: approve?.href, orderNum, statusToken });   // statusToken: merken.js wartet damit auf die bestätigte Zahlung (OPT:MERKEN)
   } catch(e) { console.error(e); res.status(500).json({ message: 'PayPal Fehler: '+e.message }); }
 });
 
