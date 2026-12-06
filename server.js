@@ -123,16 +123,13 @@ app.options('*', cors(corsOptions));
 app.use('/api/stripe-webhook', express.raw({ type: 'application/json' }));
 app.use(express.json());
 
-// ─── Statische HTML-Dateien (kein Cache) ─────────────────────────
+// ─── Keine statischen Dateien vom Server ─────────────────────────
+// Die Seite kommt von GitHub Pages. Früher stand hier express.static(__dirname):
+// Das gab über die api-Adresse den ganzen Repo-Ordner heraus (server.js, .env-Vorlagen,
+// Menue/, docs/). Kassen-App und Küchengerät sprechen nur /api/… an, die Mails haben keine
+// Bilder vom Server, ein Web-Dashboard gibt es nicht mehr. Nicht wieder einbauen
+// (test/kein-quelltext.test.js).
 const path = require('path');
-app.use(express.static(path.join(__dirname), {
-  etag: false,
-  setHeaders: (res, filePath) => {
-    if (filePath.endsWith('.html')) {
-      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-    }
-  }
-}));
 
 // ─── MongoDB ─────────────────────────────────────────────────────
 if (!process.env.MONGODB_URI) {
