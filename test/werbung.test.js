@@ -282,7 +282,8 @@ test('Anschlussstellen: Seite, Server, Pages', () => {
   // (Stripe: Webhook, verify, Nachholen, Wachhund; PayPal: Capture, Webhook)
   assert.equal((server.match(/werbungDienst\.nachBestellung\(/g) || []).length, 7);
   assert.doesNotMatch(server, /await werbungDienst\.nachBestellung/);
-  assert.match(yml, /path: '\.'/);   // Pages lädt das ganze Repo hoch, werbung.js geht mit
+  assert.match(yml, /\bwerbung\.js\b/);
+  assert.doesNotMatch(yml, /werbung-server\.js/);
 });
 
 // ─── Routen mit echtem Express und einem Speicher, der nur mitschreibt ─────────────

@@ -27,7 +27,7 @@
 //   index.html  <section id="beliebt" hidden> vor dem Kartenblock (OPT:VOR-KARTE),
 //               <script src="beliebt.js"> und Beliebt.starten({…}) im Block OPT:ANSCHLUSS.
 //   server.js   require('./beliebt-server')(app, { Order, menuDatei }).
-//   Pages       Die Pages-Aktion liefert das ganze Repo aus, beliebt.js geht mit.
+//   Pages       beliebt.js steht auf der Erlaubt-Liste, beliebt-server.js nicht.
 (function (wurzel) {
   'use strict';
 

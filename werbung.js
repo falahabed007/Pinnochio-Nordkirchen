@@ -26,7 +26,7 @@
 //               werbung: werbungDienst.versionAus(req.body) in beiden Bestellwegen,
 //               werbungDienst.nachBestellung(order) nach Barbestellung und an jeder Stelle,
 //               an der eine Online-Zahlung als bezahlt eingebucht wird.
-//   Pages       Die Pages-Aktion liefert das ganze Repo aus, werbung.js geht mit.
+//   Pages       werbung.js steht auf der Erlaubt-Liste, werbung-server.js nicht.
 (function (wurzel) {
   'use strict';
 

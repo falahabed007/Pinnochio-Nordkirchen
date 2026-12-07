@@ -27,10 +27,31 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      # Nur veroeffentlichen, was die vier Seiten im Browser laden (dazu robots.txt, sitemap.xml
+      # und CNAME). Servercode (server.js, *-server.js, bestellmails.js, bestellung.js, kasse.js …),
+      # package*.json, render.yaml, stammdaten.json, Menue/, docs/, test/ und Skripte bleiben
+      # draussen. Laedt eine Seite eine neue Datei, gehoert sie hier dazu (test/pages.test.js prueft
+      # das). Fehlt eine Datei, bricht cp den Lauf ab. Notizen (*.md, z. B. img/menu/QUELLEN.md)
+      # in den Ordnern werden nicht mit veroeffentlicht.
+      - name: Seite zusammenstellen (Erlaubt-Liste)
+        run: |
+          set -euo pipefail
+          mkdir _site
+          for f in index.html account.html impressum.html datenschutz.html \
+                   config.js nachbestellen.js CNAME robots.txt sitemap.xml manifest.webmanifest \
+                   zaehlung.js merken.js formular.js beliebt.js app-tipp.js werbung.js; do
+            cp "$f" _site/
+          done
+          for d in img fonts vendor; do
+            cp -R "$d" _site/
+          done
+          find _site -type f -name '*.md' -delete
+          find _site -type f | sort
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment

@@ -12,7 +12,7 @@
 //   index.html  <p id="app-tipp" hidden> im Bestätigungsfenster (#dankeModal),
 //               AppTipp.zeigen() in starteWarten, AppTipp.verbergen() bei abgelehnter
 //               Bestellung, AppTipp.starten({ ziel }) im Block OPT:ANSCHLUSS.
-//   Pages       Die Pages-Aktion liefert das ganze Repo aus, app-tipp.js und manifest.webmanifest gehen mit.
+//   Pages       app-tipp.js und manifest.webmanifest stehen auf der Erlaubt-Liste.
 (function (wurzel) {
   'use strict';
 

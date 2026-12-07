@@ -22,8 +22,7 @@
 // Angaben außerhalb des Blocks heraus und setzt den Block an die Stelle des Titels.
 //
 // Anschlussstellen: Marker SEO:START/SEO:ENDE in index.html; robots.txt, sitemap.xml und
-// manifest.webmanifest liefert die Pages-Aktion mit aus (sie lädt bei Pinocchio Nordkirchen
-// das ganze Repo hoch, .github/workflows/deploy.yml). Die Symbole in img/app/ erzeugt app-symbole.py.
+// manifest.webmanifest stehen auf der Erlaubt-Liste der Pages (.github/workflows/deploy.yml). Die Symbole in img/app/ erzeugt app-symbole.py.
 // Reine Funktionen für Tests: test/seo-einsetzen.test.js.
 'use strict';
 const fs   = require('fs');

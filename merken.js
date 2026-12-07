@@ -32,7 +32,7 @@
 //               Stripe/PayPal, Merken.zahlungsstand(d, token) in warteTick,
 //               Merken.zahlungAbgebrochen() bei ?payment=cancelled,
 //               Nachbestellen.inWarenkorb im Skript ERNEUT BESTELLEN.
-//   Pages       Die Pages-Aktion liefert das ganze Repo aus, merken.js geht mit.
+//   Pages       merken.js steht auf der Erlaubt-Liste.
 (function (wurzel) {
   'use strict';
 

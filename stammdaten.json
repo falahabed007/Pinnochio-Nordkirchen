@@ -1,6 +1,6 @@
 {
   "_quelle": "Schlanke Stammdaten für seo-einsetzen.js, app-symbole.py und werbung-server.js (Zweig optimierung, 06.12.2026). Nur Werte, die schon im Repo stehen: Impressum (impressum.html, LEGAL.impressum), Bestellmails (server.js), CNAME, Liefergebiete (AREA_CONFIG in index.html), Öffnungszeiten (calcAutoMode in server.js), Farben (CSS in index.html).",
-  "_hinweis": "Diese Datei liefert GitHub Pages mit aus (die Aktion lädt das ganze Repo hoch): nur öffentliche Angaben eintragen. ustid bewusst FEHLT_: Im Impressum steht als USt-IdNr. '83172435904' – das hat nicht die Form einer deutschen USt-IdNr. (DE + 9 Ziffern), sondern eher die einer Steuernummer. Erst nach Klärung eintragen.",
+  "_hinweis": "Diese Datei steht nicht auf der Erlaubt-Liste der Pages (nur Server und Skripte lesen sie); trotzdem nur öffentliche Angaben eintragen. ustid bewusst FEHLT_: Im Impressum steht als USt-IdNr. '83172435904' – das hat nicht die Form einer deutschen USt-IdNr. (DE + 9 Ziffern), sondern eher die einer Steuernummer. Erst nach Klärung eintragen.",
   "name_lang": "Pizzeria Pinocchio",
   "name_kurz": "Pinocchio",
   "name_slug": "pinocchio-nordkirchen",

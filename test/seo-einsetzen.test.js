@@ -122,9 +122,8 @@ test('Repo: index.html, robots.txt, sitemap.xml und manifest.webmanifest sind au
   // "menu" zeigt auf die Karte der Seite
   assert.equal(ld.menu, 'https://pinnochionordkirchen.de/#speisekarte');
   assert.match(index, /id="speisekarte"/);
-  // Die Pages-Aktion lädt das ganze Repo hoch: robots.txt, sitemap.xml und manifest.webmanifest gehen mit
   const yml = fs.readFileSync(path.join(wurzel, '.github', 'workflows', 'deploy.yml'), 'utf8');
-  assert.match(yml, /path: '\.'/);
+  for (const f of ['robots.txt', 'sitemap.xml', 'manifest.webmanifest']) assert.match(yml, new RegExp(`\\b${f.replace('.', '\\.')}\\b`), f);
   // Platzhalter-USt-IdNr. aus dem Impressum geht nicht in die Angaben für Google
   assert.doesNotMatch(index.slice(index.indexOf('<!-- SEO:START'), index.indexOf(G.ENDE)), /83172435904|FEHLT_/);
 });

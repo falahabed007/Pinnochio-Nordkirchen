@@ -30,7 +30,7 @@
 //               Zaehlung.schalterStarten({ schluessel }) – nur der Knopf im Datenschutztext.
 //   server.js   require('./zaehlung-server')(app, { … }) – POST /api/zaehlen und
 //               GET /api/admin/besucher.
-//   Pages       Die Pages-Aktion liefert das ganze Repo aus (auch die Server-Dateien, siehe Bericht).
+//   Pages       zaehlung.js steht auf der Erlaubt-Liste, zaehlung-server.js nicht.
 (function (wurzel) {
   'use strict';
 

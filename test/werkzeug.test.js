@@ -357,7 +357,7 @@ test('Anschlussstellen: server.js und Pages', () => {
   assert.match(server, /\/\/ OPT:WERKZEUG[^\n]*\n[^\n]*\nrequire\('\.\/werkzeug-server'\)\(app, \{ express, mongoose, Order, werbung: werbungDienst, FRONTEND \}\);/);
   assert.ok(server.indexOf("require('./werbung-server')") < server.indexOf("require('./werkzeug-server')"));
   const yml = fs.readFileSync(path.join(wurzel, '.github/workflows/deploy.yml'), 'utf8');
-  assert.match(yml, /path: '\.'/);   // Pinocchio Nordkirchen: Pages lädt das ganze Repo hoch (siehe Bericht)
+  assert.doesNotMatch(yml, /werkzeug-server\.js/);
   // CORS bleibt wie es war: keine Freigabe für fremde Browser-Ursprünge
   assert.doesNotMatch(server, /Access-Control-Allow-Origin|origin:\s*['"]\*['"]/);
 });

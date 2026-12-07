@@ -23,7 +23,7 @@
 //               togglePaymentLogos, Formular.pruefenUndZeigen(art) am Anfang von
 //               processOrder (die alten alert-Prüfungen bleiben dahinter als Rückfall),
 //               Formular.starten({…}) im Block OPT:ANSCHLUSS (mit werbung: 'c-werbung', OPT:WERBUNG).
-//   Pages       Die Pages-Aktion liefert das ganze Repo aus, formular.js geht mit.
+//   Pages       formular.js steht auf der Erlaubt-Liste.
 (function (wurzel) {
   'use strict';
 
